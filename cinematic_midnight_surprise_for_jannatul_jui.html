@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Midnight Secret for Jannatul jui ✨</title>
+
+    <!-- Google Fonts: Hind Siliguri for Bengali, Poppins & Dancing Script for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'Hind Siliguri', 'sans-serif'],
+                        bengali: ['Hind Siliguri', 'sans-serif'],
+                        script: ['Dancing Script', 'cursive'],
+                    },
+                    colors: {
+                        midnight: '#040613',
+                        deepSea: '#07142b',
+                        pastelPink: '#ff9ebb',
+                        softLavender: '#c8b6ff',
+                        sparkleGold: '#ffd166',
+                        bioCyan: '#64dfdf',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: #040613;
+            color: #f8f9fa;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Glassmorphism Styles */
+        .glass-card {
+            background: rgba(10, 18, 42, 0.45);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .glass-card-pink {
+            background: linear-gradient(135deg, rgba(255, 158, 187, 0.14), rgba(100, 223, 223, 0.08));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 158, 187, 0.28);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Glowing Text */
+        .glow-gold {
+            text-shadow: 0 0 20px rgba(255, 209, 102, 0.8), 0 0 42px rgba(255, 158, 187, 0.5);
+        }
+        .glow-pink {
+            text-shadow: 0 0 18px rgba(255, 158, 187, 0.8), 0 0 36px rgba(200, 182, 255, 0.45);
+        }
+        .glow-cyan {
+            text-shadow: 0 0 16px rgba(100, 223, 223, 0.85), 0 0 32px rgba(100, 223, 223, 0.45);
+        }
+
+        /* Animations */
+        @keyframes pulseButton {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(100, 223, 223, 0.45), 0 0 36px rgba(255, 209, 102, 0.25);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 32px rgba(100, 223, 223, 0.85), 0 0 58px rgba(255, 209, 102, 0.5);
+                transform: scale(1.03);
+            }
+        }
+        .animate-pulse-btn {
+            animation: pulseButton 2.8s ease-in-out infinite;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        @keyframes countdownPop {
+            0% { transform: scale(0.4); opacity: 0; filter: blur(8px); }
+            45% { transform: scale(1.15); opacity: 1; filter: blur(0px); }
+            100% { transform: scale(1.4); opacity: 0; filter: blur(6px); }
+        }
+        .countdown-animate {
+            animation: countdownPop 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 3D Flip Card Envelopes */
+        .flip-card {
+            perspective: 1000px;
+            height: 220px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Scroll Reveal */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Toast Popup */
+        #cute-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            opacity: 0;
+            transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 60;
+            pointer-events: none;
+        }
+        #cute-toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #040613; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #64dfdf, #ff9ebb, #ffd166);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans selection:bg-pastelPink selection:text-midnight">
+
+    <!-- ========================================================== -->
+    <!-- FULL-SCREEN INTERACTIVE SKY & WATER REFLECTION CANVAS      -->
+    <!-- ========================================================== -->
+    <canvas id="scene-canvas" class="fixed inset-0 w-full h-full z-0 cursor-crosshair"></canvas>
+
+    <!-- Floating Ambient Music Toggle -->
+    <button id="music-toggle"
+            class="fixed top-4 right-4 z-50 glass-card px-4 py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm font-medium text-sparkleGold hover:scale-105 active:scale-95 transition-all border border-sparkleGold/30"
+            title="Toggle Ambient Music">
+        <span id="music-icon" class="text-base">🎵</span>
+        <span id="music-label" class="hidden sm:inline">Sound: Off</span>
+    </button>
+
+    <!-- Subtle Hint Badge (Shown after reveal) -->
+    <div id="tap-hint"
+         class="fixed top-4 left-4 z-40 glass-card px-3.5 py-2 rounded-full text-[11px] sm:text-xs text-bioCyan/90 border border-bioCyan/30 opacity-0 transition-opacity duration-1000 pointer-events-none">
+        ✨ Tap sky for fireworks • Tap water for ripples
+    </div>
+
+    <!-- Cute Toast Message Box (No alert() used!) -->
+    <div id="cute-toast" class="glass-card-pink px-6 py-3 rounded-full border border-sparkleGold/50 text-sparkleGold font-bengali text-sm sm:text-base font-medium shadow-2xl whitespace-nowrap">
+        ✨ Magic sent!
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PHASE 1: MYSTERY INTRO SCREEN (NO NEW YEAR SPOILERS!)      -->
+    <!-- ========================================================== -->
+    <section id="mystery-screen"
+             class="fixed inset-0 z-20 flex flex-col items-center justify-start pt-[14vh] sm:pt-[16vh] px-6 text-center transition-all duration-1000 ease-in-out pointer-events-none">
+        <div class="max-w-lg w-full pointer-events-auto animate-float-slow">
+            <p class="font-script text-3xl sm:text-5xl text-bioCyan glow-cyan mb-3 tracking-wide">
+                Hey Jannatul jui...
+            </p>
+            <p class="font-bengali text-base sm:text-lg text-slate-100/90 leading-relaxed mb-8 px-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
+                রাতের এই শান্ত আকাশ আর ঢেউয়ের মাঝে তোমার জন্য একটা ছোট্ট রহস্য লুকানো আছে...
+            </p>
+            <button id="reveal-btn"
+                    class="animate-pulse-btn px-8 py-4 rounded-full font-bengali font-semibold text-midnight text-sm sm:text-base tracking-wide shadow-2xl transition-all hover:scale-105 active:scale-95"
+                    style="background: linear-gradient(90deg, #64dfdf, #ffd166, #ff9ebb);">
+                রহস্যটি উন্মোচন করো ✨
+            </button>
+            <p class="mt-4 text-[11px] sm:text-xs text-slate-300/70 font-bengali">
+                (চাইলে নিচের জ্বলজ্বলে গোলকটিতেও ট্যাপ করতে পারো 💫)
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PHASE 2: CINEMATIC 3... 2... 1... COUNTDOWN OVERLAY        -->
+    <!-- ========================================================== -->
+    <div id="countdown-overlay"
+         class="fixed inset-0 z-30 hidden items-center justify-center pointer-events-none">
+        <div id="countdown-number"
+             class="text-8xl sm:text-[10rem] font-bold text-sparkleGold glow-gold select-none">
+            3
+        </div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!-- PHASE 3: REVEALED CELEBRATION & SCROLLABLE CONTENT         -->
+    <!-- ========================================================== -->
+    <main id="revealed-content" class="hidden relative z-10 w-full">
+
+        <!-- HERO VIEWPORT (Shows the sky + fireworks + water reflections clearly) -->
+        <section class="min-h-screen flex flex-col items-center justify-between pt-[10vh] pb-8 px-4 text-center pointer-events-none">
+            <div class="max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-sparkleGold/40 text-sparkleGold text-xs sm:text-sm font-medium mb-4">
+                    <span>🎆</span>
+                    <span>A Magical Beginning</span>
+                    <span>🥂</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-2 glow-gold"
+                    style="background: linear-gradient(to right, #ffd166, #ff9ebb, #64dfdf, #ffd166); -webkit-background-clip: text; color: transparent;">
+                    Happy New Year 2027
+                </h1>
+
+                <h2 class="font-script text-3xl sm:text-5xl text-pastelPink glow-pink mb-3">
+                    Dearest Jannatul jui 💖
+                </h2>
+
+                <p class="font-bengali text-sm sm:text-lg text-slate-100/90 max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+                    রাতের আকাশের এই প্রতিটি আলোর মতোই ২০২৭ সালটা তোমার জীবনে নিয়ে আসুক অগণিত হাসি, শান্তি আর স্বপ্নপূরণের আনন্দ! ✨
+                </p>
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <div class="pointer-events-auto mb-2 animate-bounce">
+                <a href="#secret-envelopes" class="glass-card px-5 py-2.5 rounded-full text-xs sm:text-sm text-sparkleGold font-bengali inline-flex items-center gap-2 border border-sparkleGold/30 hover:bg-white/10 transition">
+                    <span>নিচে আরও সারপ্রাইজ আছে</span>
+                    <span>↓</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- CONTENT WRAPPER WITH SUBTLE BACKDROP -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 pb-20 space-y-16 sm:space-y-24">
+
+            <!-- 1. FOUR SECRET ENVELOPES (FLIP CARDS) -->
+            <section id="secret-envelopes" class="reveal-item pt-8">
+                <div class="text-center mb-8">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white glow-pink mb-2">
+                        💌 4 Secret Envelopes for You
+                    </h3>
+                    <p class="font-bengali text-softLavender text-sm sm:text-base">
+                        প্রতিটি কার্ডে ট্যাপ করে দেখো তোমার জন্য কী লুকিয়ে রাখা হয়েছে!
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Envelope 1 -->
+                    <div class="flip-card" onclick="flipEnvelope(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card-pink border border-pastelPink/40">
+                                <span class="text-4xl mb-3">😊</span>
+                                <h4 class="font-semibold text-base sm:text-lg text-pastelPink mb-1">Open for a Smile</h4>
+                                <p class="text-xs text-slate-300">Tap to open ✨</p>
+                            </div>
+                            <div class="flip-card-back glass-card border border-sparkleGold/50 bg-[#0d1430]/95">
+                                <span class="text-2xl mb-2">🌸</span>
+                                <p class="font-bengali text-sm text-slate-100 leading-relaxed">
+                                    তোমার একটা হাসি পুরো দিনের ক্লান্তি দূর করে দিতে পারে! ২০২৭-এ তোমার মুখের এই সুন্দর হাসিটা যেন কখনোই মলিন না হয়। Always keep smiling, Jui! ✨
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Envelope 2 -->
+                    <div class="flip-card" onclick="flipEnvelope(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card-pink border border-softLavender/40">
+                                <span class="text-4xl mb-3">🤝</span>
+                                <h4 class="font-semibold text-base sm:text-lg text-softLavender mb-1">Bestie Promise</h4>
+                                <p class="text-xs text-slate-300">Tap to open ✨</p>
+                            </div>
+                            <div class="flip-card-back glass-card border border-softLavender/60 bg-[#0d1430]/95">
+                                <span class="text-2xl mb-2">💜</span>
+                                <p class="font-bengali text-sm text-slate-100 leading-relaxed">
+                                    সময় যেমনই হোক—ভালো বা খারাপ, আমি প্রমিস করছি ২০২৭ এবং তার পরের প্রতিটা বছরেও তোমার বেস্ট ফ্রেন্ড হিসেবে সবসময় তোমার পাশে থাকবো। No matter what!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Envelope 3 -->
+                    <div class="flip-card" onclick="flipEnvelope(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card-pink border border-sparkleGold/40">
+                                <span class="text-4xl mb-3">🌟</span>
+                                <h4 class="font-semibold text-base sm:text-lg text-sparkleGold mb-1">A 2027 Prayer</h4>
+                                <p class="text-xs text-slate-300">Tap to open ✨</p>
+                            </div>
+                            <div class="flip-card-back glass-card border border-sparkleGold/60 bg-[#0d1430]/95">
+                                <span class="text-2xl mb-2">🎊</span>
+                                <p class="font-bengali text-sm text-slate-100 leading-relaxed">
+                                    দোয়া করি ২০২৭ সালে তোমার মনের সবগুলো ছোট-বড় স্বপ্ন পূরণ হোক। সুস্থ থাকো, সফল হও আর আকাশছোঁয়া খুশি খুঁজে পাও! Happy New Year Bestie! 💫
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Envelope 4 -->
+                    <div class="flip-card" onclick="flipEnvelope(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front glass-card-pink border border-bioCyan/40">
+                                <span class="text-4xl mb-3">🤫</span>
+                                <h4 class="font-semibold text-base sm:text-lg text-bioCyan mb-1">A Little Secret</h4>
+                                <p class="text-xs text-slate-300">Tap to open ✨</p>
+                            </div>
+                            <div class="flip-card-back glass-card border border-bioCyan/60 bg-[#0d1430]/95">
+                                <span class="text-2xl mb-2">💖</span>
+                                <p class="font-bengali text-sm text-slate-100 leading-relaxed">
+                                    তুমি হয়তো জানো না, কিন্তু তোমার মতো এত ভালো, কেয়ারিং আর সৎ একটা বন্ধু পাওয়া সত্যিই অনেক বড় ভাগ্যের ব্যাপার। You are 100% irreplaceable!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. INTERACTIVE FLOATING WISH LANTERN (WITH WATER REFLECTION!) -->
+            <section class="reveal-item">
+                <div class="glass-card rounded-3xl p-6 sm:p-10 text-center border border-sparkleGold/35">
+                    <div class="text-4xl mb-2 animate-float-slow">🏮</div>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-sparkleGold glow-gold mb-2">
+                        Release a 2027 Wish Lantern
+                    </h3>
+                    <p class="font-bengali text-slate-200/90 text-sm sm:text-base max-w-lg mx-auto mb-6">
+                        তোমার ২০২৭ সালের একটি ইচ্ছা নিচে লেখো। ফানুসটি আকাশে উড়বে এবং নিচের পানিতে তার সোনালী ছায়া দেখা যাবে! ✨
+                    </p>
+
+                    <div class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                        <input id="wish-input" type="text"
+                               placeholder="তোমার ২০২৭-এর উইশ লেখো..."
+                               class="font-bengali flex-1 px-5 py-3.5 rounded-full bg-white/10 border border-white/25 text-white placeholder-slate-300/70 focus:outline-none focus:border-sparkleGold focus:ring-2 focus:ring-sparkleGold/40 text-sm sm:text-base"/>
+                        <button id="release-lantern-btn"
+                                class="px-7 py-3.5 rounded-full font-bengali font-semibold text-midnight text-sm sm:text-base transition-all transform hover:scale-105 active:scale-95 shadow-xl whitespace-nowrap"
+                                style="background: linear-gradient(90deg, #ffd166, #ff9ebb);">
+                            ফানুস ওড়াও 🏮
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. VIRTUAL HUG & MAGIC SPARK GENERATOR -->
+            <section class="reveal-item">
+                <div class="glass-card-pink rounded-3xl p-6 sm:p-10 text-center border border-pastelPink/30">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2">
+                        🤗 Virtual Hug & Magic Sparks
+                    </h3>
+                    <p class="font-bengali text-slate-200/90 text-sm sm:text-base mb-5">
+                        একটা ক্লিকে পাঠাও ভার্চুয়াল হাগ আর দেখে নাও মিষ্টি কিছু কমপ্লিমেন্ট!
+                    </p>
+
+                    <div id="compliment-display"
+                         class="glass-card px-6 py-4 rounded-2xl border border-bioCyan/30 text-bioCyan glow-cyan font-bengali text-base sm:text-xl mb-5 min-h-[64px] flex items-center justify-center transition-all">
+                        নিচের বাটনে ট্যাপ করো! ✨
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-300 mb-5">
+                        Virtual Hugs Count: <span id="hug-counter" class="font-bold text-pastelPink text-base">0</span> 💖
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <button id="hug-btn"
+                                class="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-midnight text-sm sm:text-base transition-all transform hover:scale-105 active:scale-95 shadow-lg"
+                                style="background: linear-gradient(90deg, #ff9ebb, #ffd166);">
+                            🤗 Send Virtual Hug
+                        </button>
+                        <button id="spark-btn"
+                                class="w-full sm:w-auto px-8 py-3.5 rounded-full font-semibold text-white text-sm sm:text-base glass-card border border-bioCyan/50 hover:bg-bioCyan/20 transition-all transform hover:scale-105 active:scale-95 shadow-lg">
+                            ✨ Burst Sky Magic
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. GRAND FINALE SIGNATURE CARD -->
+            <section class="reveal-item">
+                <div class="glass-card rounded-3xl p-8 sm:p-12 text-center border border-sparkleGold/40 shadow-2xl">
+                    <div class="text-3xl mb-3">🎆 💖 🌊</div>
+                    <h3 class="font-script text-3xl sm:text-5xl text-sparkleGold glow-gold mb-4">
+                        To Many More Years of Friendship
+                    </h3>
+                    <p class="font-bengali text-base sm:text-lg text-slate-100 max-w-2xl mx-auto leading-relaxed mb-6">
+                        Jannatul jui, ২০২৭ সালটা যেন তোমার জীবনের সবচেয়ে সুন্দর, শান্তিময় এবং সফল বছর হয়। প্রতিটি সকাল হোক নতুন আশা নিয়ে, আর প্রতিটি রাত হোক এই শান্ত জ্যোৎস্নার মতোই সুন্দর।
+                        <br/><br/>
+                        Thank you for being the most wonderful best friend anyone could ever ask for!
+                    </p>
+
+                    <div class="inline-block glass-card-pink px-7 py-3.5 rounded-2xl border border-pastelPink/40 mb-8">
+                        <p class="text-xs text-softLavender uppercase tracking-widest mb-1">With Endless Best Wishes,</p>
+                        <p class="font-script text-2xl sm:text-3xl text-sparkleGold">Md Ridoy 💫</p>
+                    </div>
+
+                    <div>
+                        <button id="replay-show-btn"
+                                class="px-8 py-3.5 rounded-full font-bengali font-semibold text-midnight text-sm sm:text-base transition-all transform hover:scale-105 active:scale-95 shadow-xl"
+                                style="background: linear-gradient(90deg, #64dfdf, #ffd166, #ff9ebb);">
+                            🎆 আবার ফায়ারওয়ার্কস দেখো (Replay Show)
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="text-center text-xs text-slate-300/60 pb-4">
+                Crafted with 💖 & ✨ for Jannatul jui • Happy New Year 2027
+            </footer>
+        </div>
+    </main>
+
+    <!-- ========================================================== -->
+    <!-- CINEMATIC CANVAS ENGINE: SKY, REAL-TIME WATER REFLECTIONS, -->
+    <!-- SHOOTING STARS, FIREWORKS, LANTERNS, ORB & WEB AUDIO API   -->
+    <!-- ========================================================== -->
+    <script>
+        /* ----------------------------------------------------------
+           1. CANVAS SETUP & STATE
+        ---------------------------------------------------------- */
+        const canvas = document.getElementById('scene-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let W = window.innerWidth;
+        let H = window.innerHeight;
+        let horizonY = H * 0.70; // Bottom 30% is realistic animated water!
+
+        function resizeCanvas() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+            horizonY = H * 0.70;
+            initStars();
+        }
+
+        // Scene phase: 'mystery' -> 'countdown' -> 'revealed'
+        let phase = 'mystery';
+        let time = 0;
+
+        // Entities
+        let stars = [];
+        let shootingStars = [];
+        let fireworks = [];
+        let particles = [];
+        let lanterns = [];
+        let ripples = [];
+        let splashes = [];
+
+        // Palette
+        const colors = ['#ffd166', '#ff9ebb', '#c8b6ff', '#64dfdf', '#ff758f', '#ffffff', '#a2d2ff'];
+
+        /* ----------------------------------------------------------
+           2. STARS & SHOOTING STARS
+        ---------------------------------------------------------- */
+        function initStars() {
+            stars = [];
+            const count = W < 640 ? 75 : 140;
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * W,
+                    y: Math.random() * (horizonY - 12),
+                    r: Math.random() * 1.8 + 0.4,
+                    alpha: Math.random() * 0.8 + 0.2,
+                    speed: Math.random() * 0.02 + 0.008,
+                    color: Math.random() > 0.82 ? '#ffd166' : (Math.random() > 0.88 ? '#64dfdf' : '#ffffff')
+                });
+            }
+        }
+
+        function spawnShootingStar(force = false) {
+            if (!force && Math.random() > 0.008) return;
+            shootingStars.push({
+                x: Math.random() * W * 0.85,
+                y: Math.random() * (horizonY * 0.45),
+                len: Math.random() * 90 + 50,
+                speed: Math.random() * 10 + 9,
+                angle: Math.PI / 5 + (Math.random() - 0.5) * 0.2,
+                alpha: 1
+            });
+        }
+
+        /* ----------------------------------------------------------
+           3. FIREWORKS & PARTICLES
+        ---------------------------------------------------------- */
+        function createBurst(x, y, count = 52, isHeart = false, customColor = null) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                const speed = Math.random() * 5.2 + 1.5;
+                const color = customColor || colors[Math.floor(Math.random() * colors.length)];
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color,
+                    size: Math.random() * 2.8 + 1.4,
+                    alpha: 1,
+                    decay: Math.random() * 0.013 + 0.01,
+                    gravity: 0.055,
+                    isHeart
+                });
+            }
+            // Add a subtle soft glow flash at burst center
+            ripples.push({
+                x,
+                y: horizonY + (horizonY - y) * 0.28 + 10,
+                rx: 8,
+                maxRx: 90,
+                alpha: 0.45,
+                color: customColor || '#ffd166'
+            });
+        }
+
+        function launchRocket(targetX, targetY) {
+            const startX = targetX + (Math.random() - 0.5) * 80;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            fireworks.push({
+                x: startX,
+                y: horizonY,
+                targetX,
+                targetY,
+                vx: (targetX - startX) / 28,
+                vy: (targetY - horizonY) / 28,
+                color,
+                trail: []
+            });
+        }
+
+        function triggerGrandFireworksShow() {
+            const spots = [
+                { x: W * 0.5, y: horizonY * 0.30, delay: 0 },
+                { x: W * 0.24, y: horizonY * 0.38, delay: 220 },
+                { x: W * 0.76, y: horizonY * 0.36, delay: 420 },
+                { x: W * 0.38, y: horizonY * 0.26, delay: 700 },
+                { x: W * 0.62, y: horizonY * 0.28, delay: 920 },
+                { x: W * 0.5, y: horizonY * 0.22, delay: 1200 }
+            ];
+            spots.forEach(s => {
+                setTimeout(() => {
+                    createBurst(s.x, s.y, 64);
+                    if (isMusicPlaying) playChime(392 + Math.random() * 280, 1.4, 0.035);
+                }, s.delay);
+            });
+        }
+
+        /* ----------------------------------------------------------
+           4. WATER RIPPLES & BIOLUMINESCENT SPLASHES
+        ---------------------------------------------------------- */
+        function createWaterRipple(x, y, color = '#64dfdf') {
+            const clampedY = Math.max(horizonY + 8, Math.min(H - 12, y));
+            ripples.push({
+                x,
+                y: clampedY,
+                rx: 6,
+                maxRx: 85 + Math.random() * 45,
+                alpha: 0.9,
+                color
+            });
+            // Bioluminescent splash particles
+            for (let i = 0; i < 14; i++) {
+                splashes.push({
+                    x: x + (Math.random() - 0.5) * 16,
+                    y: clampedY,
+                    vx: (Math.random() - 0.5) * 3.8,
+                    vy: -Math.random() * 3.6 - 1.2,
+                    r: Math.random() * 2.5 + 1.2,
+                    color: Math.random() > 0.4 ? '#64dfdf' : '#ffd166',
+                    alpha: 1
+                });
+            }
+        }
+
+        /* ----------------------------------------------------------
+           5. FLOATING WISH LANTERNS (REFLECT IN WATER!)
+        ---------------------------------------------------------- */
+        function spawnLantern(text = "") {
+            lanterns.push({
+                x: Math.random() * (W * 0.65) + W * 0.175,
+                y: horizonY - 12,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -(Math.random() * 0.55 + 0.55),
+                swayPhase: Math.random() * Math.PI * 2,
+                size: 16,
+                text,
+                alpha: 1
+            });
+        }
+
+        /* ----------------------------------------------------------
+           6. REAL-TIME RENDER LOOP (WITH WAVY WATER REFLECTIONS)
+        ---------------------------------------------------------- */
+        function drawMoon() {
+            const moonX = W * 0.82;
+            const moonY = horizonY * 0.24;
+            const moonR = W < 640 ? 22 : 32;
+
+            // Outer glow
+            const glow = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 4.5);
+            glow.addColorStop(0, 'rgba(255, 248, 220, 0.35)');
+            glow.addColorStop(0.5, 'rgba(100, 223, 223, 0.08)');
+            glow.addColorStop(1, 'rgba(4, 6, 19, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR * 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Moon body
+            ctx.fillStyle = '#fff9e6';
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Moonlight shimmer reflection on water
+            for (let i = 0; i < 16; i++) {
+                const ry = horizonY + 10 + i * ((H - horizonY) / 16);
+                const waveOffset = Math.sin(time * 2.2 + i * 0.7) * (8 + i * 1.1);
+                const rw = (moonR * 1.8) + i * 4.2 + Math.sin(time * 3 + i) * 6;
+                ctx.fillStyle = `rgba(255, 244, 200, ${0.22 - i * 0.011})`;
+                ctx.fillRect(moonX + waveOffset - rw / 2, ry, rw, 2.2);
+            }
+        }
+
+        function drawMysteryOrb() {
+            if (phase !== 'mystery') return;
+            const orbX = W * 0.5;
+            const bob = Math.sin(time * 2.4) * 7;
+            const orbY = horizonY + 18 + bob;
+
+            // Water glow ripple beneath orb
+            const grad = ctx.createRadialGradient(orbX, orbY + 8, 4, orbX, orbY + 8, 70);
+            grad.addColorStop(0, 'rgba(100, 223, 223, 0.55)');
+            grad.addColorStop(0.5, 'rgba(255, 209, 102, 0.22)');
+            grad.addColorStop(1, 'rgba(4, 6, 19, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.ellipse(orbX, orbY + 14, 65, 16, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Glowing Orb / Message Bottle
+            const orbGrad = ctx.createRadialGradient(orbX - 4, orbY - 5, 2, orbX, orbY, 22);
+            orbGrad.addColorStop(0, '#ffffff');
+            orbGrad.addColorStop(0.45, '#64dfdf');
+            orbGrad.addColorStop(0.85, '#ffd166');
+            orbGrad.addColorStop(1, 'rgba(255, 158, 187, 0.2)');
+
+            ctx.fillStyle = orbGrad;
+            ctx.beginPath();
+            ctx.arc(orbX, orbY, 19, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Outer shimmer ring
+            ctx.strokeStyle = `rgba(255, 209, 102, ${0.4 + Math.sin(time * 4) * 0.3})`;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(orbX, orbY, 25 + Math.sin(time * 3) * 3, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        function drawScene() {
+            time += 0.016;
+
+            // 1. MIDNIGHT SKY GRADIENT
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+            skyGrad.addColorStop(0, '#040613');
+            skyGrad.addColorStop(0.55, '#0b102d');
+            skyGrad.addColorStop(1, '#161b40');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, W, horizonY);
+
+            // 2. TWINKLING STARS
+            stars.forEach(s => {
+                const twinkle = 0.55 + Math.sin(time * 3 * s.speed * 40 + s.x) * 0.45;
+                ctx.globalAlpha = s.alpha * twinkle;
+                ctx.fillStyle = s.color;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+
+            // 3. MOON
+            drawMoon();
+
+            // 4. SHOOTING STARS
+            spawnShootingStar(false);
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                const tx = st.x - Math.cos(st.angle) * st.len;
+                const ty = st.y - Math.sin(st.angle) * st.len;
+
+                const stGrad = ctx.createLinearGradient(st.x, st.y, tx, ty);
+                stGrad.addColorStop(0, `rgba(255, 255, 255, ${st.alpha})`);
+                stGrad.addColorStop(1, 'rgba(100, 223, 223, 0)');
+                ctx.strokeStyle = stGrad;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(st.x, st.y);
+                ctx.lineTo(tx, ty);
+                ctx.stroke();
+
+                st.x += Math.cos(st.angle) * st.speed;
+                st.y += Math.sin(st.angle) * st.speed;
+                st.alpha -= 0.015;
+                if (st.alpha <= 0 || st.y > horizonY) shootingStars.splice(i, 1);
+            }
+
+            // 5. WATER BASE GRADIENT (BOTTOM 30%)
+            const waterGrad = ctx.createLinearGradient(0, horizonY, 0, H);
+            waterGrad.addColorStop(0, '#0c1c3d');
+            waterGrad.addColorStop(0.5, '#07142b');
+            waterGrad.addColorStop(1, '#030814');
+            ctx.fillStyle = waterGrad;
+            ctx.fillRect(0, horizonY, W, H - horizonY);
+
+            // Subtle horizon shimmer line
+            ctx.fillStyle = 'rgba(100, 223, 223, 0.22)';
+            ctx.fillRect(0, horizonY - 1, W, 2);
+
+            // 6. REAL-TIME ANIMATED WATER WAVES
+            for (let w = 0; w < 8; w++) {
+                ctx.beginPath();
+                const baseY = horizonY + 14 + w * ((H - horizonY) / 8);
+                ctx.strokeStyle = `rgba(100, 223, 223, ${0.06 + (w % 2) * 0.04})`;
+                ctx.lineWidth = 1.5;
+                for (let x = 0; x <= W; x += 24) {
+                    const y = baseY + Math.sin(x * 0.018 + time * (1.2 + w * 0.15) + w) * (3 + w * 0.45);
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+
+            // 7. UPDATE & DRAW LANTERNS + THEIR WAVY WATER REFLECTIONS
+            for (let i = lanterns.length - 1; i >= 0; i--) {
+                const l = lanterns[i];
+                l.swayPhase += 0.03;
+                l.x += l.vx + Math.sin(l.swayPhase) * 0.35;
+                l.y += l.vy;
+
+                if (l.y < -60) {
+                    lanterns.splice(i, 1);
+                    continue;
+                }
+
+                // Sky Lantern glow
+                const lg = ctx.createRadialGradient(l.x, l.y, 2, l.x, l.y, 34);
+                lg.addColorStop(0, 'rgba(255, 220, 120, 0.95)');
+                lg.addColorStop(0.4, 'rgba(255, 160, 80, 0.35)');
+                lg.addColorStop(1, 'rgba(255, 160, 80, 0)');
+                ctx.fillStyle = lg;
+                ctx.beginPath();
+                ctx.arc(l.x, l.y, 34, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Lantern body
+                ctx.fillStyle = '#ffd166';
+                ctx.beginPath();
+                ctx.roundRect(l.x - 8, l.y - 11, 16, 22, 6);
+                ctx.fill();
+
+                if (l.text) {
+                    ctx.font = '11px "Hind Siliguri", sans-serif';
+                    ctx.fillStyle = 'rgba(255, 240, 190, 0.85)';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(l.text.slice(0, 22), l.x, l.y + 24);
+                }
+
+                // MIRRORED WAVY REFLECTION ON WATER!
+                const distFromHorizon = horizonY - l.y;
+                if (distFromHorizon > 0 && distFromHorizon < horizonY) {
+                    const reflY = horizonY + distFromHorizon * 0.42;
+                    if (reflY < H) {
+                        const waveX = Math.sin(time * 4 + reflY * 0.08) * 6;
+                        const rAlpha = Math.max(0.05, 0.42 - (distFromHorizon / horizonY) * 0.38);
+                        ctx.fillStyle = `rgba(255, 209, 102, ${rAlpha})`;
+                        ctx.beginPath();
+                        ctx.ellipse(l.x + waveX, reflY, 10 + (reflY - horizonY) * 0.08, 3.2, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // 8. UPDATE & DRAW FIREWORK ROCKETS + REFLECTIONS
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                const fw = fireworks[i];
+                fw.x += fw.vx;
+                fw.y += fw.vy;
+
+                ctx.fillStyle = fw.color;
+                ctx.beginPath();
+                ctx.arc(fw.x, fw.y, 2.6, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (fw.y <= fw.targetY) {
+                    createBurst(fw.x, fw.y, 52, false, fw.color);
+                    fireworks.splice(i, 1);
+                }
+            }
+
+            // 9. UPDATE & DRAW PARTICLES + REAL-TIME WAVY WATER REFLECTIONS!
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.982;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                if (p.isHeart) {
+                    ctx.font = `${p.size * 5.2}px sans-serif`;
+                    ctx.fillText('💖', p.x, p.y);
+                } else {
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // Real-time Mirrored Reflection onto the animated water surface
+                if (p.y < horizonY) {
+                    const reflY = horizonY + (horizonY - p.y) * 0.42;
+                    if (reflY < H - 4) {
+                        const waveDisplacement = Math.sin(time * 5.5 + reflY * 0.11 + p.x * 0.02) * (5 + (reflY - horizonY) * 0.06);
+                        ctx.globalAlpha = p.alpha * 0.38;
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(p.x + waveDisplacement - p.size, reflY, p.size * 2.8, 2.2);
+                    }
+                }
+                ctx.restore();
+            }
+
+            // 10. DRAW WATER RIPPLES
+            for (let i = ripples.length - 1; i >= 0; i--) {
+                const rp = ripples[i];
+                rp.rx += 2.2;
+                rp.alpha -= 0.016;
+                if (rp.alpha <= 0 || rp.rx >= rp.maxRx) {
+                    ripples.splice(i, 1);
+                    continue;
+                }
+                ctx.strokeStyle = rp.color;
+                ctx.globalAlpha = rp.alpha;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.ellipse(rp.x, rp.y, rp.rx, rp.rx * 0.24, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+            }
+
+            // 11. DRAW BIOLUMINESCENT WATER SPLASHES
+            for (let i = splashes.length - 1; i >= 0; i--) {
+                const sp = splashes[i];
+                sp.x += sp.vx;
+                sp.y += sp.vy;
+                sp.vy += 0.16;
+                sp.alpha -= 0.025;
+                if (sp.alpha <= 0) {
+                    splashes.splice(i, 1);
+                    continue;
+                }
+                ctx.globalAlpha = sp.alpha;
+                ctx.fillStyle = sp.color;
+                ctx.beginPath();
+                ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            // 12. MYSTERY ORB (Phase 1 only)
+            drawMysteryOrb();
+
+            requestAnimationFrame(drawScene);
+        }
+
+        /* ----------------------------------------------------------
+           7. WEB AUDIO API SOFT AMBIENT CHIMES
+        ---------------------------------------------------------- */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicTimer = null;
+        const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playChime(freq, dur = 2.4, vol = 0.05) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + dur + 0.1);
+        }
+
+        function startMusic() {
+            initAudio();
+            if (isMusicPlaying) return;
+            isMusicPlaying = true;
+            document.getElementById('music-icon').textContent = '🎶';
+            document.getElementById('music-label').textContent = 'Sound: On';
+            musicTimer = setInterval(() => {
+                if (!isMusicPlaying) return;
+                playChime(notes[Math.floor(Math.random() * notes.length)], 2.6, 0.04);
+            }, 1350);
+        }
+
+        function stopMusic() {
+            isMusicPlaying = false;
+            clearInterval(musicTimer);
+            document.getElementById('music-icon').textContent = '🎵';
+            document.getElementById('music-label').textContent = 'Sound: Off';
+        }
+
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            if (isMusicPlaying) stopMusic();
+            else startMusic();
+        });
+
+        /* ----------------------------------------------------------
+           8. INTERACTIVE SKY & WATER CLICK / TAP HANDLER
+        ---------------------------------------------------------- */
+        canvas.addEventListener('pointerdown', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+
+            // In mystery mode, clicking the bobbing orb triggers the reveal!
+            if (phase === 'mystery') {
+                const distToOrb = Math.hypot(x - W * 0.5, y - (horizonY + 18));
+                if (distToOrb < 60) {
+                    startCountdownReveal();
+                    return;
+                }
+            }
+
+            if (y < horizonY) {
+                // Click in sky -> launch firework!
+                launchRocket(x, y);
+                if (isMusicPlaying) playChime(523.25 + Math.random() * 140, 1.2, 0.03);
+            } else {
+                // Click on water -> glowing ripple + splash!
+                createWaterRipple(x, y, Math.random() > 0.5 ? '#64dfdf' : '#ffd166');
+                if (isMusicPlaying) playChime(329.63 + Math.random() * 120, 1.1, 0.025);
+            }
+        });
+
+        /* ----------------------------------------------------------
+           9. MYSTERY -> 3... 2... 1... -> GRAND REVEAL
+        ---------------------------------------------------------- */
+        const mysteryScreen = document.getElementById('mystery-screen');
+        const countdownOverlay = document.getElementById('countdown-overlay');
+        const countdownNumber = document.getElementById('countdown-number');
+        const revealedContent = document.getElementById('revealed-content');
+        const tapHint = document.getElementById('tap-hint');
+
+        function startCountdownReveal() {
+            if (phase !== 'mystery') return;
+            phase = 'countdown';
+            startMusic();
+
+            // Fade out mystery screen
+            mysteryScreen.style.opacity = '0';
+            mysteryScreen.style.transform = 'scale(0.95)';
+            createWaterRipple(W * 0.5, horizonY + 18, '#ffd166');
+            setTimeout(() => createWaterRipple(W * 0.5, horizonY + 18, '#64dfdf'), 200);
+
+            setTimeout(() => {
+                mysteryScreen.classList.add('hidden');
+                countdownOverlay.classList.remove('hidden');
+                countdownOverlay.classList.add('flex');
+
+                let count = 3;
+                function showNumber() {
+                    countdownNumber.textContent = count;
+                    countdownNumber.classList.remove('countdown-animate');
+                    void countdownNumber.offsetWidth; // restart animation
+                    countdownNumber.classList.add('countdown-animate');
+
+                    spawnShootingStar(true);
+                    playChime(261.63 + (3 - count) * 130, 1.2, 0.08);
+                    createWaterRipple(W * 0.5, horizonY + 25, '#ffd166');
+
+                    count--;
+                    if (count >= 1) {
+                        setTimeout(showNumber, 1000);
+                    } else {
+                        setTimeout(triggerGrandReveal, 1000);
+                    }
+                }
+                showNumber();
+            }, 600);
+        }
+
+        function triggerGrandReveal() {
+            phase = 'revealed';
+            countdownOverlay.classList.add('hidden');
+            countdownOverlay.classList.remove('flex');
+            revealedContent.classList.remove('hidden');
+            tapHint.style.opacity = '1';
+
+            // Synchronized Fireworks + Auto Wishes Lanterns!
+            triggerGrandFireworksShow();
+            setTimeout(() => spawnLantern('Happy 2027 ✨'), 500);
+            setTimeout(() => spawnLantern('Jannatul jui 💖'), 1200);
+
+            // Auto periodic gentle fireworks
+            setInterval(() => {
+                if (Math.random() > 0.45) {
+                    launchRocket(Math.random() * W * 0.75 + W * 0.125, Math.random() * (horizonY * 0.45) + 40);
+                }
+            }, 3400);
+
+            observeRevealItems();
+        }
+
+        document.getElementById('reveal-btn').addEventListener('click', startCountdownReveal);
+
+        /* ----------------------------------------------------------
+           10. UI HELPERS: TOAST, FLIP CARDS, LANTERNS, HUGS
+        ---------------------------------------------------------- */
+        function showToast(msg) {
+            const toast = document.getElementById('cute-toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2800);
+        }
+
+        function flipEnvelope(card) {
+            card.classList.toggle('flipped');
+            const rect = card.getBoundingClientRect();
+            createBurst(rect.left + rect.width / 2, Math.min(rect.top, horizonY - 40), 20);
+            if (isMusicPlaying) playChime(587.33, 1.3, 0.04);
+        }
+
+        // Wish Lantern Button
+        const wishInput = document.getElementById('wish-input');
+        document.getElementById('release-lantern-btn').addEventListener('click', () => {
+            const text = wishInput.value.trim() || 'Peace & Joy in 2027 ✨';
+            spawnLantern(text);
+            wishInput.value = '';
+            showToast('🏮 তোমার উইশ ফানুস আকাশে উড়ছে!');
+            if (isMusicPlaying) playChime(523.25, 2.2, 0.05);
+        });
+
+        // Hugs & Sparks
+        const compliments = [
+            "Most Amazing Bestie in the World! 🌟",
+            "তোমার হাসিটা সত্যিই অনেক সুন্দর! 🌸",
+            "100% Irreplaceable Friend! 💖",
+            "Good Vibes & Pure Heart! ✨",
+            "Lucky to have you as my bestie! 💫",
+            "Certified Best Friend of 2027! 🏆"
+        ];
+        let hugs = 0;
+
+        document.getElementById('hug-btn').addEventListener('click', () => {
+            hugs++;
+            document.getElementById('hug-counter').textContent = hugs;
+            const msg = compliments[Math.floor(Math.random() * compliments.length)];
+            document.getElementById('compliment-display').textContent = `🤗 ${msg}`;
+            createBurst(W * 0.5, horizonY * 0.4, 24, true);
+            showToast('🤗 একটি বড় ভার্চুয়াল হাগ পাঠানো হলো!');
+            if (isMusicPlaying) playChime(659.25, 1.5, 0.05);
+        });
+
+        document.getElementById('spark-btn').addEventListener('click', () => {
+            triggerGrandFireworksShow();
+            const msg = compliments[Math.floor(Math.random() * compliments.length)];
+            document.getElementById('compliment-display').textContent = `✨ ${msg}`;
+        });
+
+        document.getElementById('replay-show-btn').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                triggerGrandFireworksShow();
+                spawnLantern('Happy New Year 2027! 🎆');
+            }, 400);
+        });
+
+        function observeRevealItems() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+        }
+
+        /* ----------------------------------------------------------
+           11. START ENGINE
+        ---------------------------------------------------------- */
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            drawScene();
+        };
+    </script>
+</body>
+</html>
